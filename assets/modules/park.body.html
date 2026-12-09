@@ -1,0 +1,154 @@
+<div class="wrap">
+  <div class="card home" id="home">
+    <div class="hero" style="background-image:url(&quot;data:image/jpeg;base64,__HERO__&quot;);"></div>
+    <div class="hh">
+      <div class="h1">口算乐园</div>
+      <div class="hsub">选一种口算，玩一种游戏；答对打敌人，收宝石、挖化石。</div>
+    </div>
+    <div class="pkgrid" id="pkGrid"></div>
+    <div class="hsb">
+      <div class="hrow"><div class="hrowt">我的金币</div><span class="coinn" id="hcoins">🪙 0</span><div class="hrowt" style="margin-left:10px">收藏</div><span class="starn" id="hcol">🎁 0 / 52</span></div>
+      <div class="hrow"><button class="mini" id="goCol">🎁 我的收藏</button><button class="mini" id="goShop">🛒 工具商店</button><button class="mini" id="goRule">📖 方法卡与打印</button><button class="mini" id="goReset">🔄 重新开始</button></div>
+    </div>
+  </div>
+
+  <div class="card" id="launchView" style="display:none">
+    <div class="rbar"><button class="mini" id="launchBack">← 乐园</button><span class="rt" id="launchTitle">选择关卡</span><span class="coinn" id="launchCoins">🪙 0</span></div>
+    <div class="gamedesc" id="launchDesc"></div>
+    <div class="howto" id="launchHow"></div>
+    <div class="lvgrid" id="lvGrid"></div>
+    <div class="row"><button class="btn main big" id="launchStart">▶ 开始</button><button class="btn soft big" id="launchShop">🛒 工具商店</button></div>
+    <div id="launchExtra"></div>
+  </div>
+
+  <div class="card" id="mineView" style="display:none">
+    <div class="hud">
+      <button class="mini" id="mineBack">← 关卡</button>
+      <span class="lvname" id="lvname"></span>
+      <span class="stage"><span class="combo" id="combo"></span><span class="coinn" id="coinn">🪙 0</span><span class="starn" id="depthn">⬇ 0m</span></span>
+    </div>
+    <div class="dots" id="dots"></div>
+    <div class="stagebar"><span id="pgtxt">第 1 题</span><span id="hint">点正确得数，打倒守卫再往下挖</span></div>
+    <div class="mine" id="mine">
+      <div class="mbg" id="mbg"></div><div class="strata"></div>
+      <div class="depth"><span>0m</span><b id="depthNow">0m</b><span id="depthMax"></span></div>
+      <div class="toolbadge" id="toolbadge"></div>
+      <div class="miner" id="miner"><img src="data:image/png;base64,__MINER__" alt="小矿工"></div>
+      <div class="rock" id="rock"><svg class="cracks" viewBox="0 0 100 60" preserveAspectRatio="none" aria-hidden="true"><path class="ck" d="M16 4l12 10-5 9 13 13-3 12"/><path class="ck" d="M28 14l17-7 9 11"/><path class="ck" d="M23 23L10 33l-3 12"/><path class="ck" d="M36 36l19 4 11 11"/></svg><div class="eq" id="eq"></div></div>
+    </div>
+    <div class="answers" id="answers"></div>
+    <div class="fb" id="fb"></div>
+    <div class="over" id="over" style="display:none;position:fixed;inset:0;z-index:50;border-radius:0;"></div>
+  </div>
+
+  <div class="card fishview" id="fishView" style="display:none">
+    <div class="hud">
+      <button class="mini" id="fishBack">← 关卡</button>
+      <span class="lvname" id="fishLv"></span>
+      <span class="stage"><span class="combo" id="fishCombo"></span><span class="coinn" id="fishCoins">🪙 0</span><span class="starn" id="fishNet">🐟 0</span></span>
+    </div>
+    <div class="dots" id="fishDots"></div>
+    <div class="stagebar"><span id="fishPgtxt">第 1 题</span><span>点身上写着正确得数的那条鱼</span></div>
+    <div class="pond" id="pond">
+      <div class="sand"></div>
+      <div class="qsign" id="qsign"></div>
+      <div id="lanes"></div>
+      <div class="pier"><i></i><i></i></div>
+      <div class="fisher" id="fisher"><img src="data:image/png;base64,__FISHER__" alt="钓鱼人"></div>
+    </div>
+    <div class="fb" id="fishFb"></div>
+    <div class="over" id="fishOver" style="display:none;position:fixed;inset:0;z-index:50;border-radius:0;"></div>
+  </div>
+
+  <div class="card gameview moleview" id="moleView" style="display:none">
+    <div class="hud">
+      <button class="mini" id="moleBack">← 关卡</button>
+      <span class="lvname" id="moleLv"></span>
+      <span class="stage"><span class="combo" id="moleCombo"></span><span class="coinn" id="moleCoins">🪙 0</span><span class="starn" id="moleHits">🔨 0</span></span>
+    </div>
+    <div class="dots" id="moleDots"></div>
+    <div class="stagebar"><span id="molePgtxt">第 1 题</span><span>点举着正确得数的那个捣蛋鬼</span></div>
+    <div class="dhead"><div class="dq" id="moleQ"></div><div class="dhint">先算得数，再敲它</div></div>
+    <div class="mfield" id="moleField"></div>
+    <div class="fb" id="moleFb"></div>
+    <div class="over" id="moleOver" style="display:none;position:fixed;inset:0;z-index:50;border-radius:0;"></div>
+  </div>
+
+  <div class="card gameview bowlview" id="bowlView" style="display:none">
+    <div class="hud">
+      <button class="mini" id="bowlBack">← 关卡</button>
+      <span class="lvname" id="bowlLv"></span>
+      <span class="stage"><span class="combo" id="bowlCombo"></span><span class="coinn" id="bowlCoins">🪙 0</span><span class="starn" id="bowlStrike">🎳 0</span></span>
+    </div>
+    <div class="dots" id="bowlDots"></div>
+    <div class="stagebar"><span id="bowlPgtxt">第 1 题</span><span>点写着正确得数的球瓶</span></div>
+    <div class="dhead"><div class="dq" id="bowlQ"></div><div class="dhint">算出得数，点对的球瓶</div></div>
+    <div class="lane" id="bowlLane"></div>
+    <div class="fb" id="bowlFb"></div>
+    <div class="over" id="bowlOver" style="display:none;position:fixed;inset:0;z-index:50;border-radius:0;"></div>
+  </div>
+
+  <div class="card gameview balview" id="balloonView" style="display:none">
+    <div class="hud">
+      <button class="mini" id="balBack">← 关卡</button>
+      <span class="lvname" id="balLv"></span>
+      <span class="stage"><span class="combo" id="balCombo"></span><span class="coinn" id="balCoins">🪙 0</span><span class="starn" id="balPop">🎈 0</span></span>
+    </div>
+    <div class="dots" id="balDots"></div>
+    <div class="stagebar"><span id="balPgtxt">第 1 题</span><span>点写着正确得数的那只热气球</span></div>
+    <div class="dhead"><div class="dq" id="balQ"></div><div class="dhint">算出得数，戳破它</div></div>
+    <div class="sky" id="balSky"></div>
+    <div class="fb" id="balFb"></div>
+    <div class="over" id="balOver" style="display:none;position:fixed;inset:0;z-index:50;border-radius:0;"></div>
+  </div>
+
+  <div class="card gameview whview" id="wheelView" style="display:none">
+    <div class="hud">
+      <button class="mini" id="whBack">← 关卡</button>
+      <span class="lvname" id="whLv"></span>
+      <span class="stage"><span class="combo" id="whCombo"></span><span class="coinn" id="whCoins">🪙 0</span><span class="starn" id="whPop">🎡 0</span></span>
+    </div>
+    <div class="dots" id="whDots"></div>
+    <div class="stagebar"><span id="whPgtxt">第 1 题</span><span>点写着正确得数的那一格</span></div>
+    <div class="dhead"><div class="dq" id="whQ"></div><div class="dhint">盘在转 · 算得数 · 点中就停</div></div>
+    <div class="whstage" id="whStage" data-scene="wood"></div>
+    <div class="fb" id="whFb"></div>
+    <div class="over" id="whOver" style="display:none;position:fixed;inset:0;z-index:50;border-radius:0;"></div>
+  </div>
+
+  <div class="card" id="colView" style="display:none">
+    <div class="rbar"><button class="mini" id="backHome3">← 乐园</button><span class="rt">我的收藏</span><span class="starn" id="colCount">🎁 0 / 60</span></div>
+    <div class="colh">💎 宝石 · 挖宝矿洞里捡到</div>
+    <div class="colgrid" id="colGrid"></div>
+    <div class="colh">🦴 化石 · 挖宝矿洞里挖到<span class="setdone" id="done_mine"></span></div>
+    <div class="colgrid" id="colFos"></div>
+    <div class="colh">🐟 鱼类图鉴 · 泡泡捕鱼时捕到<span id="colFishCount"></span><span class="setdone" id="done_fish"></span></div>
+    <div class="colgrid" id="colFish"></div>
+    <div class="colh">🔔 洞里的小玩意 · 打地鼠时找到<span class="setdone" id="done_mole"></span></div>
+    <div class="colgrid" id="colHole"></div>
+    <div class="colh">🏆 保龄球奖品 · 玩保龄球时赢得<span class="setdone" id="done_bowl"></span></div>
+    <div class="colgrid" id="colCup"></div>
+    <div class="colh">🌈 天空收藏 · 坐热气球时收集<span class="setdone" id="done_balloon"></span></div>
+    <div class="colgrid" id="colSky"></div>
+    <div class="colh">🔬 实验室小物 · 转轮盘时捡到<span class="setdone" id="done_wheel"></span></div>
+    <div class="colgrid" id="colSci"></div>
+    <div class="who">答对题目会得到金币，还有机会掉落收藏品：每一种游戏掉落自己的一套，关卡越靠后越容易捡到稀有的。带 ✦ 的收藏让这一次更容易暴击（暴击一击打掉 4 血），带 🛡 的让这一次防御更高；重复捡到的收藏会自动换成金币，集齐一整套额外奖励 30 金币；离开这种口算游戏后再进来，暴击率和防御会回到初始值。金币在六种游戏里通用，可以到工具商店买更好的工具。</div>
+  </div>
+
+  <div class="card" id="shopView" style="display:none">
+    <div class="rbar"><button class="mini" id="backHome4">← 乐园</button><span class="rt">工具商店</span><span class="coinn" id="shopCoins">🪙 0</span></div>
+    <div id="shopGrid"></div>
+    <div class="who">好工具：答对一题多得金币，挖到宝石和化石的机会更大。买过的工具会一直保留。</div>
+    <div class="row" style="margin-top:12px"><button class="btn soft big" id="shopBack2">← 返回</button></div>
+  </div>
+
+  <div id="ruleView" style="display:none">
+    <div class="pane">
+      <div class="rbar"><button class="mini" id="backHome2">← 乐园</button><span class="rt">方法卡与打印</span><button class="mini" id="printBtn">🖨 打印</button></div>
+      <div class="ptabs" id="ptabs"></div>
+      <div id="psecs"></div>
+    </div>
+  </div>
+
+  <div class="who no-print">口算乐园　—　纯本地单文件，断网可玩</div>
+</div>

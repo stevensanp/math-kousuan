@@ -1,0 +1,31 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# 编辑器 / 系统
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# 临时与备份
+*.bak
+*.bak.*
+*.tmp
+*.log
+~$*
+
+# 打印验证的临时产物（PDF、截图、无界面浏览器缓存）
+build/
+
+# 生成物
+# assets/math-park.html 是成品，随仓库保留；在别处构建的副本按需处理
+
+# 原始生图（170MB）：成品 html 已把全部立绘与收藏图 base64 内嵌，
+# scripts/build_park.py 只读 assets/modules/*.b64，构建不需要这些 PNG。
+# 想给 README 配封面图，放 docs/ 下即可（下面有例外规则）。
+assets/**/*.png
+!docs/**/*.png

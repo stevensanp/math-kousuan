@@ -1,0 +1,24 @@
+/* printFit726 打印自适应：按 A4 内容宽 726px 试排一次，量出真实高度定缩放，填满一页且不溢出 */
+function fitRulePrint(){
+  setTimeout(function(){
+    var title = document.querySelector('.rctitle'), rc = document.querySelector('.rc');
+    if(!rc) return;
+    var probe = document.createElement('div');
+    probe.style.cssText = 'position:absolute;left:-9999px;top:0;width:726px;visibility:hidden;';
+    var c1 = title ? title.cloneNode(true) : null, c2 = rc.cloneNode(true);
+    if(c1) probe.appendChild(c1);
+    probe.appendChild(c2);
+    document.body.appendChild(probe);
+    var h = (c1 ? c1.offsetHeight : 0) + c2.offsetHeight;
+    document.body.removeChild(probe);
+    if(!h) return;
+    h = h * 0.85;                                  /* 打印字号约为屏幕的 0.85 倍 */
+    var k = Math.max(0.80, Math.min(1.80, 960 / h));
+    document.documentElement.style.setProperty('--rck', k.toFixed(2));
+    /* 模板自带的「先记规律」小标题在，就去掉重复标题的正文，只留方法提示 */
+    var h3s = document.querySelectorAll('h3'), has = false;
+    for(var i = 0; i < h3s.length; i++){ if(h3s[i].textContent.indexOf('先记规律') >= 0){ has = true; break; } }
+    if(has && title){ var n0 = title.firstChild; if(n0 && n0.nodeType === 3) n0.textContent = ''; }
+  }, 0);
+}
+fitRulePrint();

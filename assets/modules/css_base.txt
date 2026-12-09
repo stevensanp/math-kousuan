@@ -1,0 +1,214 @@
+
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+  html,body{margin:0;padding:0;background:#eef4fa;color:#26374a;
+    font-family:"PingFang SC","Microsoft YaHei",system-ui,sans-serif;}
+  .wrap{max-width:900px;margin:0 auto;padding:14px 14px 40px;}
+  .card{background:#fff;border-radius:22px;padding:12px 12px 10px;box-shadow:0 16px 40px rgba(40,80,130,.14);}
+  .hud{display:flex;align-items:center;gap:10px;padding:2px 6px 8px;flex-wrap:wrap;}
+  .lvname{font-size:14px;font-weight:900;color:#2b4a6f;}
+  .lvname em{font-style:normal;font-family:"Times New Roman",serif;font-size:17px;color:#e0762f;margin-left:4px;}
+  .stage{margin-left:auto;display:flex;align-items:center;gap:6px;}
+  .hp{font-size:19px;letter-spacing:1px;line-height:1;}
+  .starn{font-size:14px;font-weight:900;color:#c98711;background:#fff6da;border:1px solid #ffe6a8;
+    border-radius:999px;padding:3px 9px;}
+  .dots{display:flex;gap:5px;padding:0 6px 8px;}
+  .dot{flex:1;height:6px;border-radius:3px;background:#e4ecf4;transition:.25s;}
+  .dot.ok{background:linear-gradient(90deg,#ffcf5c,#f7a93c);}
+  .dot.no{background:#f2a6a6;}
+  .stagebar{display:flex;justify-content:space-between;align-items:center;padding:0 8px 6px;
+    font-size:12px;color:#8799ad;font-weight:800;}
+  canvas{display:block;width:100%;border-radius:16px;background:#cfe6ff;
+    cursor:none;touch-action:none;box-shadow:inset 0 0 0 1px #dbe9f6;}
+  .scene{position:relative;}
+  .fb{padding:9px 4px 2px;min-height:56px;}
+  .tip{font-size:14.5px;line-height:1.55;font-weight:700;}
+  .tip b{color:#e0762f;}
+  .tip.back{color:#2f8f6f;}
+  .tip .fam{display:block;margin-top:2px;font-size:12.5px;font-weight:600;color:#7c90a6;}
+  .row{margin-top:8px;}
+  .btn{width:100%;border:0;border-radius:14px;padding:12px 14px;font-size:16px;font-weight:900;
+    cursor:pointer;font-family:inherit;}
+  .main{background:linear-gradient(180deg,#ffbe4d,#f79a2b);color:#fff;
+    box-shadow:0 5px 0 #dd8417,0 12px 22px rgba(240,150,40,.28);}
+  .main:active{transform:translateY(2px);box-shadow:0 3px 0 #dd8417;}
+  .soft{background:#eef4fb;color:#3d5a78;box-shadow:inset 0 0 0 1px #dbe7f3;}
+  .sec{background:#fff;border-radius:18px;padding:14px 16px;margin-top:14px;
+    box-shadow:0 10px 26px rgba(40,80,130,.10);}
+  .sec h2{font-size:17px;margin:0 0 8px;color:#2b4a6f;}
+  .sec h2 span{font-size:12px;color:#8aa0b6;font-weight:700;margin-left:6px;}
+  .rule .g{margin:8px 0 4px;}
+  .rule .gt{display:flex;align-items:baseline;gap:8px;font-size:15px;font-weight:900;flex-wrap:wrap;}
+  .rule .gt .v{font-family:"Times New Roman",serif;font-size:19px;color:#e0762f;}
+  .rule .gt .c{font-size:12px;color:#8aa0b6;font-weight:700;}
+  .rule .cloud{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px;}
+  .rule .cp{background:#f4f9ff;border:1px solid #e2eefb;border-radius:9px;padding:4px 7px;text-align:center;}
+  .rule .cp b{display:block;font-family:"KaiTi","STKaiti","SimSun",serif;font-size:22px;line-height:1.1;}
+  .rule .cp small{display:block;font-family:"Times New Roman",serif;font-size:10px;color:#5b8ac4;}
+  .rule .top2{background:#fffdf4;border:1px solid #f4e2b5;border-radius:10px;padding:8px 11px;font-size:13px;line-height:1.75;color:#6b5a33;margin-bottom:10px;}
+  .rule .top2 b{color:#b4822a;}
+  .rule .fams{margin-top:7px;background:#fbfdff;border:1px dashed #d4e6f8;border-radius:10px;padding:6px 9px;}
+  .rule .famh{font-size:11px;color:#7d94ab;font-weight:800;letter-spacing:.5px;margin-bottom:4px;}
+  .rule .fam{display:flex;align-items:center;gap:7px;flex-wrap:wrap;padding:1px 0;}
+  .rule .fam .fp{font-family:"KaiTi","STKaiti","SimSun",serif;font-size:16px;font-weight:700;background:#eaf4ff;color:#2b78c7;border-radius:6px;padding:0 6px;}
+  .rule .fam .fm{font-family:"KaiTi","STKaiti","SimSun",serif;font-size:14px;letter-spacing:2px;}
+  .rule .fam .fn{font-size:10px;color:#95a7b8;}
+  .rule .fq .fm{color:#2b78c4;} .rule .fq .fn{color:#5f93c9;}
+  .rule .fh .fm{color:#2f9b63;} .rule .fh .fn{color:#4fa87a;}
+  .who{font-size:12.5px;color:#8799ad;font-weight:800;text-align:center;padding:8px 0 0;}
+  .over{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;
+    background:rgba(18,30,52,.74);border-radius:16px;color:#fff;text-align:center;padding:18px;}
+  .over h3{margin:0 0 4px;font-size:26px;letter-spacing:1px;}
+  .over .sc{font-family:"Times New Roman",serif;font-size:44px;font-weight:900;line-height:1;}
+  .over p{margin:8px 0 0;font-size:14px;color:#d7e6f7;}
+  .over .btns{margin-top:14px;width:min(330px,90%);display:flex;flex-direction:column;gap:8px;}
+  .print-only{display:none;}
+  .no-print{font-size:12px;color:#8aa0b6;padding:6px 4px 0;}
+  @media print{
+    @page{size:A4 portrait;margin:9mm;}
+    html,body,.wrap{background:#fff!important;background-image:none!important;}
+    .wrap{max-width:none;padding:0;}
+    .card,.scene,.hud,.stagebar,.fb,.over,.dots,.no-print{display:none!important;}
+    .sec{box-shadow:none;padding:0;margin:0;border-radius:0;break-inside:auto;}
+    .print-only{display:block!important;}
+    .sec h2{font-size:17px;margin:0 0 6px;}
+    .rule .cp b{font-size:19px;}
+    .tb{break-before:page;}
+  }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* === 三条规律卡（d/t · 家族 · 其余） === */
+.rc{border:1px solid #e3ecf6;border-radius:14px;background:#fff;padding:12px 14px;margin:10px 0;}
+.rc .rcsec{padding:8px 0 10px;border-top:1px dashed #e8eff7;}
+.rc .rcsec:first-child{border-top:none;padding-top:2px;}
+.rc .rch{font-size:14px;font-weight:900;color:#2b3d52;display:flex;align-items:baseline;gap:7px;flex-wrap:wrap;}
+.rc .rno{background:#2b78c7;color:#fff;border-radius:50%;width:18px;height:18px;line-height:18px;text-align:center;font-size:12px;display:inline-block;flex:0 0 auto;}
+.rc .rch em{font-style:normal;font-weight:600;font-size:11.5px;color:#8fa3b7;}
+.rc .rcsub{font-size:11px;font-weight:800;color:#5c86b5;margin:9px 0 3px;letter-spacing:.5px;}
+.rc .rcsub.g{color:#3f8f63;}
+.rc .rfams{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px 14px;align-items:start;}
+.rc .rcline{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:5px 0;}
+.rc .rcline i{font-family:"Times New Roman",serif;font-size:15px;font-weight:700;color:#e0762f;min-width:26px;font-style:normal;}
+.rc .rcs{display:flex;flex-wrap:wrap;gap:5px;}
+.rctitle{font-size:15px;font-weight:900;color:#2b3d52;margin:2px 0 8px;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;}
+.rctitle em{font-style:normal;font-size:11.5px;color:#93a6b8;font-weight:600;}
+.rc .rcc{background:#f4f9ff;border:1px solid #dfecf9;border-radius:8px;padding:2px 7px 1px;text-align:center;line-height:1.3;font-family:"Times New Roman","PingFang SC","Microsoft YaHei",serif;font-size:16.5px;color:#243447;}
+.rc .rcc small{display:block;font-family:"Times New Roman",serif;font-size:9px;color:#5b8ac4;letter-spacing:0;}
+.rc .rcfam{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:0;}
+.rc .rcfam b{font-family:"KaiTi","STKaiti","SimSun",serif;font-size:16px;background:#eaf4ff;color:#2b78c7;border-radius:6px;padding:1px 7px;font-weight:700;}
+.rc .rcfam.ng b{background:#e9f7ef;color:#2f8f5b;}
+.rc .rcfam.weak b{background:#f1f3f6;color:#93a2b1;}
+.rc .rcfam.weak .rcs{opacity:.9;}
+.rc .rcfam em{font-style:normal;font-size:10.5px;color:#95a7b8;}
+.rc .rcfam b small{font-family:"Times New Roman",serif;font-size:9px;font-weight:400;color:#7d94ab;margin-left:2px;letter-spacing:0;}
+/* 首页（两个入口）+ 视图切换 + 屏幕字表 */
+.home .hh{text-align:center;padding:10px 8px 4px;}
+.home .h1{font-size:27px;font-weight:900;color:#2b4a6f;letter-spacing:.5px;}
+.home .hsub{margin-top:9px;color:#7b8fa5;font-size:14.5px;font-weight:700;}
+.home .hn{margin-top:14px;color:#9aabbb;font-size:12.5px;text-align:center;line-height:1.7;}
+.big{font-size:18px;padding:16px 14px;margin-top:12px;}
+.mini{border:0;background:#eef4fb;color:#3d5a78;border-radius:10px;padding:6px 10px;
+  font-size:13px;font-weight:900;font-family:inherit;cursor:pointer;}
+.mini:active{transform:translateY(1px);}
+.pane{background:#fff;border-radius:22px;padding:12px 12px 8px;box-shadow:0 16px 40px rgba(40,80,130,.14);}
+/* 首页头图（图片由各册页面用内联 background-image 提供） */
+#home{position:relative;overflow:hidden;}
+.hero{height:212px;margin:-12px -12px 2px;background:#eaf3ff center 50%/cover no-repeat;
+  border-radius:22px 22px 0 0;position:relative;}
+.hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:56px;
+  background:linear-gradient(180deg,rgba(255,255,255,0),#fff);}
+/* 首页状态带 */
+.hsb{margin-top:16px;border-top:1px dashed #e6eef7;padding-top:14px;}
+.hrow{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px;padding:0 6px;}
+.hrowt{font-size:12.5px;font-weight:900;color:#7d93a8;flex:0 0 auto;}
+/* 通关徽章 */
+.hbadges{display:flex;gap:7px;flex-wrap:wrap;}
+.bdg{width:28px;height:28px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;
+  font-size:14px;background:#f1f5fa;color:#b9c7d6;border:1px solid #e2eaf4;}
+.bdg.on{background:linear-gradient(180deg,#ffe9a8,#ffc94d);color:#a2600a;border-color:#f3cf7a;
+  box-shadow:0 3px 8px rgba(255,180,60,.35);}
+.hlink{border:0;background:none;color:#5c86b5;font-size:13px;font-weight:800;padding:0;cursor:pointer;
+  text-decoration:underline;font-family:inherit;}
+.hplay{margin-top:12px;font-size:12.5px;color:#93a6b8;line-height:1.7;text-align:center;}
+/* 连击 / 得分 / 三星结算 */
+.combo{display:none;align-items:center;gap:3px;font-size:12px;font-weight:900;color:#fff;
+  background:linear-gradient(180deg,#ff8a3d,#f2611f);border-radius:999px;padding:3px 9px;
+  box-shadow:0 3px 8px rgba(242,97,31,.35);}
+.combo.on{display:inline-flex;}
+.combo b{font-family:"Times New Roman",serif;font-size:16px;line-height:1;font-weight:900;}
+.combo.hot{background:linear-gradient(180deg,#ffd34d,#f79a1b);color:#7a3c00;
+  box-shadow:0 3px 12px rgba(247,154,27,.55);}
+.scoren{font-size:13px;font-weight:900;color:#2b78c7;background:#eaf4ff;border:1px solid #d6e9fb;
+  border-radius:999px;padding:3px 9px;font-variant-numeric:tabular-nums;}
+.stars3{font-size:34px;letter-spacing:7px;line-height:1;margin:8px 0 2px;}
+.stars3 .st{color:#ffd166;text-shadow:0 0 12px rgba(255,200,60,.6);}
+.stars3 .st.off{color:#5c6d82;text-shadow:none;opacity:.5;}
+.sc2{font-family:"Times New Roman",serif;font-size:30px;font-weight:900;line-height:1.15;}
+.sc2 small{display:inline-block;font-size:13px;font-family:"PingFang SC","Microsoft YaHei",sans-serif;
+  font-weight:800;color:#b9d0e6;margin-left:6px;}
+.newrec{display:inline-block;margin-top:8px;background:linear-gradient(90deg,#ffd166,#ff9f43);
+  color:#7a3c00;font-size:12px;font-weight:900;border-radius:999px;padding:3px 11px;
+  animation:nblink .9s ease-in-out infinite;}
+@keyframes nblink{50%{filter:brightness(1.3);}}
+.rbar{display:flex;align-items:center;gap:8px;padding:2px 2px 8px;}
+.rbar .rt{font-weight:900;color:#2b4a6f;font-size:14px;}
+.rbar .mini:last-child{margin-left:auto;}
+.cp{background:#fff;border-radius:10px;padding:4px 8px 5px;text-align:center;min-width:34px;
+  font-family:"Times New Roman",serif;font-size:18px;font-weight:700;line-height:1.15;border:1px solid #e6eef7;}
+.cp.n{background:#fff5ec;border-color:#ffe0c8;}
+.cp.g{background:#eefaf4;border-color:#cdeee0;}
+.cp small{display:block;font-family:"Times New Roman",serif;font-size:10px;color:#5b8ac4;margin-top:2px;}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px;}
+.sub{font-size:12.5px;font-weight:900;color:#5c7391;margin-top:10px;}
+.tag{display:inline-block;font-size:11px;font-weight:900;border-radius:999px;padding:2px 8px;margin-right:6px;}
+.tag.n{background:#ffe9d8;color:#c95b13;}
+.tag.g{background:#dff5ea;color:#1f7d5c;}
+@media print{
+  .sec{break-inside:auto !important;}   /* 别把整块规律卡推到下一页，留出整页空白 */
+  .rctitle{font-size:calc(17px * var(--rck,1));margin:0 0 calc(8px * var(--rck,1));}
+  .rctitle em{font-size:calc(11px * var(--rck,1));}
+  .rc{border:none;padding:0;margin:0;}
+  .rc .rch{font-size:calc(13.5px * var(--rck,1));}
+  .rc .rch em,.rc .rcfam em{display:none;}
+  .rc .rcsub{font-size:calc(11.5px * var(--rck,1));margin:calc(10px * var(--rck,1)) 0 calc(5px * var(--rck,1));}
+  .rc .rfams{grid-template-columns:repeat(3,minmax(0,1fr));gap:calc(8px * var(--rck,1)) calc(12px * var(--rck,1));}
+  .rc .rcc{font-size:calc(17px * var(--rck,1));padding:calc(1px * var(--rck,1)) calc(5px * var(--rck,1));}
+  .rc .rcc small{font-size:calc(9.5px * var(--rck,1));}
+  .rc .rcfam b{font-size:calc(15px * var(--rck,1));padding:1px calc(6px * var(--rck,1));}
+  .rc .rcfam b small{font-size:calc(9.5px * var(--rck,1));}
+  .rc .rcsec{padding:calc(7px * var(--rck,1)) 0;}
+  .rc .rcline{margin:calc(4px * var(--rck,1)) 0;}
+  .rc .rcline i{font-size:16px;}
+  /* 字表页：字块适度放大，别让下半页空着 */
+  .print-only .cp{font-size:calc(16px * var(--tbk,1.8));min-width:calc(28px * var(--tbk,1.8));padding:calc(2px * var(--tbk,1.8)) calc(5px * var(--tbk,1.8));}
+  .print-only .cp small{font-size:calc(8.6px * var(--tbk,1.8));}
+  .print-only .chips{gap:calc(3px * var(--tbk,1.8));margin-top:calc(2px * var(--tbk,1.8));}
+  .print-only .sub{font-size:12.5px;}
+  .print-only .sec{padding:9px 11px;}
+  /* 视图：打印只留规律卡 + 字表 */
+  .home,#gameView,.rbar,#goPlay2,.mini,.btn,.who{display:none !important;}
+  #ruleView{display:block !important;}
+  .pane{background:#fff !important;box-shadow:none !important;border-radius:0 !important;padding:0 !important;}
+}

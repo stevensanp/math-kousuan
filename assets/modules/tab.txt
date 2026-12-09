@@ -1,0 +1,9 @@
+function tableHTML(){
+  const add=[], sub=[];
+  for(let a=9;a>=2;a--) for(let b=11-a;b<=9;b++) add.push([a+'+'+b, a+b]);
+  for(let a=11;a<=18;a++) for(let b=a-9;b<=9;b++) sub.push([a+'-'+b, a-b]);
+  const part = (arr, cls) => `<div class="chips">${arr.map(x => `<div class="cp ${cls}">${x[0]}<small>= ${x[1]}</small></div>`).join('')}</div>`;
+  return `<div class="sec tb"><h3><span class="tag n">进位加法表</span> 20 以内 · ${add.length} 道（凑十法）</h3>${part(add,'n')}</div>
+  <div class="sec"><h3><span class="tag g">退位减法表</span> 20 以内 · ${sub.length} 道（想加算减）</h3>${part(sub,'g')}</div>`;
+}
+

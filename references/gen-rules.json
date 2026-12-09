@@ -1,0 +1,605 @@
+{
+  "skill": "math-kousuan",
+  "role": "口算练习器",
+  "product": "口算乐园（assets/math-park.html）",
+  "localStorageKey": "math-park-v1",
+  "organisation": "按口算题型分（不按年级分）。五种题型 = 课标第一学段三类 + 整数类 + 小数类；年级标签只作提示。",
+  "not_included": {
+    "types": [
+      "分数",
+      "百分数"
+    ],
+    "reason": "单题口算耗时长（约分、通分），会打断 10～16 题一局的节奏；用户已确认不放进游戏。需要时另做方法卡与打印练习表，不接进三种玩法。"
+  },
+  "question_object": {
+    "c": "题面，如 7×8",
+    "f": "得数，按 u 换算成的整数（小数用整数保存，避免浮点误差）",
+    "u": "小数单位：1 整数 / 10 十分之一 / 100 百分之一",
+    "py": "得数文本，fmtN(f,u)",
+    "d": "今日5题用的错误选项（保证 >0 且 ≠ f）",
+    "ol": "干扰项候选数组；optsFor(q) 从中取 3 个，不足时用 ±1/±10 兜底，再不足用 f+3u 补齐",
+    "fam": "答错时显示的方法提示/口诀",
+    "k": "题型键"
+  },
+  "generators": {
+    "w10": {
+      "name": "10以内加减",
+      "unit": 1,
+      "source": "bank.js",
+      "note": "旧题库，无 ol；u 与 d 由 bank2.js 的 genOne 包装器补齐/修正"
+    },
+    "nc20": {
+      "name": "20以内不进位不退位",
+      "unit": 1,
+      "source": "bank.js",
+      "note": "绿松矿洞（m4）"
+    },
+    "jw": {
+      "name": "20以内进位加法",
+      "unit": 1,
+      "source": "bank.js",
+      "method": "凑十法"
+    },
+    "tw": {
+      "name": "20以内退位减法",
+      "unit": 1,
+      "source": "bank.js",
+      "method": "想加算减 / 破十法"
+    },
+    "h100": {
+      "name": "100以内整十与不进退位（旧）",
+      "unit": 1,
+      "source": "bank.js",
+      "note": "苹果（p4）"
+    },
+    "mul": {
+      "name": "表内乘法",
+      "unit": 1,
+      "range": "a,b∈2..9，8% 概率出现 ×1；积 ≤ 81",
+      "distractors": "积±因数、积±1（相邻口诀的积）",
+      "fam": "口诀：kouJue(a,b)"
+    },
+    "div": {
+      "name": "表内除法",
+      "unit": 1,
+      "range": "商∈2..9，除数∈2..9",
+      "distractors": "除数、商±1、商+2",
+      "fam": "想口诀，商是 x"
+    },
+    "mix": {
+      "name": "乘除混合",
+      "unit": 1,
+      "note": "随机返回 mul 或 div 题，k 为 mul/div"
+    },
+    "h10": {
+      "name": "整十数加减",
+      "unit": 1,
+      "range": "结果 ≤ 100 且是 10 的倍数",
+      "distractors": "±10、十位与个位拼接（如 40-30 → 13）、少/多一个十"
+    },
+    "h2d": {
+      "name": "两位数加减（不进位不退位）",
+      "unit": 1,
+      "range": "结果 ≤ 99"
+    },
+    "h3": {
+      "name": "两位数加减（进位/退位）",
+      "unit": 1,
+      "range": "结果 ≤ 99"
+    },
+    "iadd": {
+      "name": "整百、几百几十加减整十数",
+      "unit": 1,
+      "range": "结果 ≤ 1000"
+    },
+    "imul": {
+      "name": "一位数乘整十、整百、两位数",
+      "unit": 1,
+      "range": "a×10 / a×100 / a×(整十+个位)，积 ≤ 900"
+    },
+    "idiv": {
+      "name": "除整十、整百数",
+      "unit": 1,
+      "range": "(a×b×10或100)÷a，商 ≤ 900"
+    },
+    "imm": {
+      "name": "乘加、乘减",
+      "unit": 1,
+      "range": "a×b+c / a×b−c，结果 ≤ 90"
+    },
+    "dadd": {
+      "name": "一位小数加减",
+      "unit": 10,
+      "range": "不进位/进位加、不退位/退位减，结果 < 10；被减数≠减数"
+    },
+    "dmv": {
+      "name": "小数点搬家",
+      "unit": 100,
+      "range": "a.b×10 / ×100 / ÷10",
+      "distractors": "原数、移错位数（×10 与 ×100 互换）"
+    },
+    "dmul": {
+      "name": "小数乘整数",
+      "unit": 10,
+      "range": "(整数或一位小数)×2..9，积 ≤ 90",
+      "distractors": "含「忘点小数点」项 f×10"
+    },
+    "fadd": {
+      "name": "同分母分数加减",
+      "unit": "分母（3～10）",
+      "range": "a/c ± b/c，结果 ≤ 1；题面保留原来的分母，得数约成最简分数",
+      "distractors": "分子 ±1、±2、±3，只写其中一个分子；与得数相等的分数（如 6/9 与 2/3）不能当错误选项",
+      "mode": "frac"
+    },
+    "fmul": {
+      "name": "分数乘法",
+      "unit": "b 或 b×d",
+      "range": "a/b×n（2～6，结果为真分数或整数，n ≤ 24）与 a/b×c/d（a、b 互质，b、d 为 2～8）",
+      "distractors": "分子 ±1、±2，分子分母交叉相乘（a×d、b×c），只写一个乘数",
+      "mode": "frac"
+    },
+    "pct": {
+      "name": "分数、小数、百分数互化",
+      "unit": "20 / 1 / 100",
+      "range": "常用百分数（5% 的倍数，最大 90%）与最简分数、小数互化，四种方向轮换",
+      "distractors": "±5、±10、±20 个百分点，小数点移错一位",
+      "mode": "frac / pct / dec"
+    },
+    "pmul": {
+      "name": "求一个数的几分之几、百分之几",
+      "unit": 1,
+      "range": "n×a/b（n ≤ 24）与 n×p%（n ≤ 60），结果都是整数",
+      "distractors": "只乘分子不除分母（n×a），±1、±2，原数 n",
+      "mode": "int"
+    }
+  },
+  "packs": [
+    {
+      "id": "a20",
+      "name": "20以内加减法",
+      "game": "mine",
+      "grade": "对应 1～2 年级",
+      "levels": [
+        "m1",
+        "m2",
+        "m3",
+        "m4",
+        "m5"
+      ]
+    },
+    {
+      "id": "mul",
+      "name": "表内乘除法",
+      "game": "fish",
+      "grade": "对应 2～3 年级",
+      "levels": [
+        "f1",
+        "f2",
+        "f3",
+        "f4",
+        "f5"
+      ]
+    },
+    {
+      "id": "h100",
+      "name": "百以内加减法",
+      "game": "mole",
+      "grade": "对应 1～2 年级",
+      "levels": [
+        "p1",
+        "p2",
+        "p3",
+        "p4",
+        "p5"
+      ]
+    },
+    {
+      "id": "int",
+      "name": "整数口算",
+      "game": "bowl",
+      "grade": "对应 3～4 年级",
+      "levels": [
+        "i1",
+        "i2",
+        "i3",
+        "i4",
+        "i5"
+      ]
+    },
+    {
+      "id": "dec",
+      "name": "小数口算",
+      "game": "balloon",
+      "grade": "对应 3～5 年级",
+      "levels": [
+        "d1",
+        "d2",
+        "d3",
+        "d4",
+        "d5"
+      ]
+    },
+    {
+      "id": "frac",
+      "name": "分数百分数",
+      "game": "pizza",
+      "grade": "对应 5～6 年级",
+      "levels": [
+        "r1",
+        "r2",
+        "r3",
+        "r4",
+        "r5"
+      ],
+      "note": "专属玩法「分数轮盘」（game: wheel）：四张写答案的牌子挂在一直转的表盘上（牌反向自转、数字始终正着看），看准了点中正确得数，表盘急停、金框放大、冲击环炸开；五关五种表盘（木桌 / 铁架 / 星夜 / 水晶 / 王座），工具是齿轮，收藏是 8 件实验室小物；只收简单、能口算的题"
+    }
+  ],
+  "levels": {
+    "m1": {
+      "pack": "a20",
+      "gen": "w10",
+      "name": "泥土矿洞",
+      "scene": "dirt"
+    },
+    "m2": {
+      "pack": "a20",
+      "gen": "jw",
+      "name": "岩石矿洞",
+      "scene": "rock"
+    },
+    "m3": {
+      "pack": "a20",
+      "gen": "tw",
+      "name": "水晶矿洞",
+      "scene": "crystal"
+    },
+    "m4": {
+      "pack": "a20",
+      "gen": "nc20",
+      "name": "绿松矿洞",
+      "scene": "turq"
+    },
+    "m5": {
+      "pack": "a20",
+      "gen": [
+        "w10",
+        "jw",
+        "tw",
+        "nc20"
+      ],
+      "name": "宝藏矿洞",
+      "note": "大闯关：随机抽题型",
+      "scene": "treasure"
+    },
+    "f1": {
+      "pack": "mul",
+      "gen": "mul",
+      "name": "乘法泡泡塘",
+      "scene": "lotus"
+    },
+    "f2": {
+      "pack": "mul",
+      "gen": "div",
+      "name": "除法泡泡塘",
+      "scene": "reed"
+    },
+    "f3": {
+      "pack": "mul",
+      "gen": "mix",
+      "name": "乘除大鱼塘",
+      "scene": "coral"
+    },
+    "f4": {
+      "pack": "mul",
+      "gen": "mul",
+      "name": "口诀竞速塘",
+      "scene": "dome"
+    },
+    "f5": {
+      "pack": "mul",
+      "gen": [
+        "mul",
+        "div",
+        "mix"
+      ],
+      "name": "深水大鱼塘",
+      "scene": "deep"
+    },
+    "p1": {
+      "pack": "h100",
+      "gen": "h10",
+      "name": "洞口一",
+      "scene": "meadow",
+      "pb": 8
+    },
+    "p2": {
+      "pack": "h100",
+      "gen": "h2d",
+      "name": "洞口二",
+      "scene": "sand",
+      "pb": 8
+    },
+    "p3": {
+      "pack": "h100",
+      "gen": "h3",
+      "name": "洞口三",
+      "scene": "dusk",
+      "pb": 8
+    },
+    "p4": {
+      "pack": "h100",
+      "gen": "h100",
+      "name": "洞口四",
+      "scene": "garden",
+      "pb": 8
+    },
+    "p5": {
+      "pack": "h100",
+      "gen": [
+        "h10",
+        "h2d",
+        "h3",
+        "h100"
+      ],
+      "name": "大洞口",
+      "scene": "moon",
+      "pb": 8
+    },
+    "i1": {
+      "pack": "int",
+      "gen": "iadd",
+      "name": "铜球道",
+      "pb": 6
+    },
+    "i2": {
+      "pack": "int",
+      "gen": "imul",
+      "name": "银球道",
+      "pb": 6
+    },
+    "i3": {
+      "pack": "int",
+      "gen": "idiv",
+      "name": "金球道",
+      "pb": 6
+    },
+    "i4": {
+      "pack": "int",
+      "gen": "imm",
+      "name": "钻石球道",
+      "pb": 6
+    },
+    "i5": {
+      "pack": "int",
+      "gen": [
+        "iadd",
+        "imul",
+        "idiv",
+        "imm"
+      ],
+      "name": "王冠球道",
+      "pb": 6
+    },
+    "d1": {
+      "pack": "dec",
+      "gen": "dadd",
+      "name": "晨空",
+      "scene": "dawn",
+      "pb": 7
+    },
+    "d2": {
+      "pack": "dec",
+      "gen": "dmv",
+      "name": "午后",
+      "scene": "day",
+      "pb": 7
+    },
+    "d3": {
+      "pack": "dec",
+      "gen": "dmul",
+      "name": "晚霞",
+      "scene": "dusk",
+      "pb": 7
+    },
+    "d4": {
+      "pack": "dec",
+      "gen": [
+        "dadd",
+        "dmv"
+      ],
+      "name": "星夜",
+      "scene": "dome",
+      "pb": 7
+    },
+    "d5": {
+      "pack": "dec",
+      "gen": [
+        "dadd",
+        "dmv",
+        "dmul"
+      ],
+      "name": "彩虹",
+      "scene": "rainbow",
+      "pb": 7
+    },
+    "r1": {
+      "pack": "frac",
+      "gen": "fadd",
+      "name": "木桌轮盘",
+      "scene": "wood",
+      "pb": 8,
+      "sub": "同分母分数加减"
+    },
+    "r2": {
+      "pack": "frac",
+      "gen": "fmul",
+      "name": "铁架轮盘",
+      "scene": "steel",
+      "pb": 8,
+      "sub": "分数乘法"
+    },
+    "r3": {
+      "pack": "frac",
+      "gen": "pct",
+      "name": "星夜轮盘",
+      "scene": "dome",
+      "pb": 8,
+      "sub": "分数、小数、百分数互化"
+    },
+    "r4": {
+      "pack": "frac",
+      "gen": "pmul",
+      "name": "水晶轮盘",
+      "scene": "crystal",
+      "pb": 8,
+      "sub": "求几分之几、百分之几"
+    },
+    "r5": {
+      "pack": "frac",
+      "gen": [
+        "fadd",
+        "fmul",
+        "pct",
+        "pmul"
+      ],
+      "name": "王座轮盘",
+      "scene": "throne",
+      "pb": 8,
+      "sub": "分数百分数大闯关",
+      "note": "大闯关：随机抽题型"
+    }
+  },
+  "drill_sheets": {
+    "a20": "bank.js 的 tableHTML()：72 题",
+    "mul": [
+      [
+        "mul",
+        18
+      ],
+      [
+        "div",
+        18
+      ]
+    ],
+    "h100": [
+      [
+        "h10",
+        12
+      ],
+      [
+        "h2d",
+        12
+      ],
+      [
+        "h3",
+        12
+      ]
+    ],
+    "int": [
+      [
+        "iadd",
+        9
+      ],
+      [
+        "imul",
+        9
+      ],
+      [
+        "idiv",
+        9
+      ],
+      [
+        "imm",
+        9
+      ]
+    ],
+    "dec": [
+      [
+        "dadd",
+        12
+      ],
+      [
+        "dmv",
+        12
+      ],
+      [
+        "dmul",
+        12
+      ]
+    ],
+    "frac": [
+      [
+        "fadd",
+        9
+      ],
+      [
+        "fmul",
+        9
+      ],
+      [
+        "pct",
+        9
+      ],
+      [
+        "pmul",
+        9
+      ]
+    ]
+  },
+  "daily5_rule": "从「已通关过的题型包」里轮流出题（一个都没通关时出 a20）；每天换一批，避开前一天的题面；两选项（f 与 d）；错两次后揭示答案并要求再选一次正确项。",
+  "curriculum_standard": {
+    "source": "义务教育数学课程标准（2022年版）",
+    "url": "https://hudong.moe.gov.cn/srcsite/A26/s8001/202204/W020220420582346895190.pdf",
+    "stage1_1to2": "原文：能熟练口算20以内数的加减法和表内乘除法，能口算简单的百以内数的加减法。口算是硬性要求。",
+    "stage2_3to4": "内容要求写的是“能计算”，未再单独出现“口算”一词。",
+    "stage3_5to6": "写的是“能进行简单的小数、分数四则运算和混合运算”，未单独提口算。",
+    "conclusion": "课标层面口算的硬要求集中在第一学段（1～2 年级），所以本游戏的三种核心玩法对应这三类；整数类、小数类作为三～五年级的拓展。 2026-12-08 起增加「分数百分数」（六年级拓展）：课标对第三学段写的是「能进行简单的小数、分数四则运算」，百分数重在理解意义与互化，所以只收同分母加减、分数乘法、百分数互化、求几分之几这几类简单、能口算的题。"
+  },
+  "enemy_period": {
+    "note": "敌人出手间隔（秒）；第 1～3 关用 levels[].pb（没写的按 6），第 4、5 关统一 8 秒",
+    "h100": 8,
+    "int": 6,
+    "dec": 7,
+    "mine_default": "6, 6, 6, 8, 8",
+    "fish_default": "6, 6, 6, 8, 8",
+    "last_two_levels": 8,
+    "frac": 8
+  },
+  "game_modes": {
+    "mine": {
+      "name": "挖宝矿洞",
+      "answer": "点底部 4 个得数",
+      "packs": [
+        "a20"
+      ]
+    },
+    "fish": {
+      "name": "泡泡捕鱼",
+      "answer": "点游动鱼身上的正确得数",
+      "packs": [
+        "mul"
+      ]
+    },
+    "mole": {
+      "name": "打地鼠",
+      "answer": "点举着正确得数的地鼠",
+      "packs": [
+        "h100"
+      ]
+    },
+    "bowl": {
+      "name": "保龄球",
+      "answer": "点写着正确得数的球瓶",
+      "packs": [
+        "int"
+      ]
+    },
+    "balloon": {
+      "name": "热气球",
+      "answer": "点写着正确得数的热气球",
+      "packs": [
+        "dec"
+      ]
+    }
+  }
+}

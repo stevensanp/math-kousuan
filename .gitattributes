@@ -1,0 +1,8 @@
+# 统一换行，避免 Windows/macOS 协作时整库 diff
+* text=auto
+*.png binary
+*.jpg binary
+*.html text eol=lf
+*.py text eol=lf
+*.md text eol=lf
+*.json text eol=lf

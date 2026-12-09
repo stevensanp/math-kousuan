@@ -1,0 +1,26 @@
+/* 方法卡渲染：① 凑十法 ② 想加算减 ③ 十位个位分开算 */
+function rcHTML(){
+  const chip = t => `<span class="rcc">${t}</span>`;
+  return `<div class="rctitle">先记方法 · 20 以内加减法<em>① 凑十法 ② 想加算减 ③ 十位个位分开算</em></div>
+  <div class="rc">
+    <div class="rcsec">
+      <div class="rch"><span class="rno">①</span>进位加法：凑十法<em>看大数，拆小数，先凑成 10</em></div>
+      <div class="rcsub">凑十好朋友（合起来是 10）</div>
+      <div class="rcline"><span class="rcs">${['1 和 9','2 和 8','3 和 7','4 和 6','5 和 5'].map(chip).join('')}</span></div>
+      <div class="rcline"><i>例</i><span class="rcs">${['9+5 → 9+1=10，10+4=14','8+6 → 8+2=10，10+4=12'].map(chip).join('')}</span></div>
+    </div>
+    <div class="rcsec">
+      <div class="rch"><span class="rno">②</span>退位减法：想加算减<em>减法不会算，就想加法</em></div>
+      <div class="rcline"><i>例</i><span class="rcs">${['13-8 → 想 8+5=13，所以 13-8=5','15-7 → 想 7+8=15，所以 15-7=8'].map(chip).join('')}</span></div>
+      <div class="rcline"><i>也行</i><span class="rcs">${['破十法：13-8 → 10-8=2，2+3=5'].map(chip).join('')}</span></div>
+    </div>
+    <div class="rcsec">
+      <div class="rch"><span class="rno">③</span>整十数与不进位：十位和十位算，个位和个位算<em>相同数位才能直接加减</em></div>
+      <div class="rcline"><i>例</i><span class="rcs">${['30+40 → 3个十加4个十=7个十=70','56+30 → 50+30=80，再加6=86','57-4 → 7-4=3，十位不变=53'].map(chip).join('')}</span></div>
+    </div>
+    <div class="rcsec">
+      <div class="rch"><span class="rno">④</span>易错提醒<em>做错的题，多半是这三个坑</em></div>
+      <div class="rcline"><span class="rcs">${['看清符号：+ 合起来，- 去掉','进位：凑成 10 后别忘加剩下的','退位：想加算减，别倒着减'].map(chip).join('')}</span></div>
+    </div>
+  </div>`;
+}
